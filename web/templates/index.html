@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chess</title>
+<style>
+body { font: 16px system-ui; background: #e8e5dc; max-width: 560px; margin: 24px auto; padding: 12px; }
+table { border-collapse: collapse; width: 100%; max-width: 480px; table-layout: fixed; }
+td { text-align: center; font: 42px "Segoe UI Symbol", serif; height: 54px; }
+td.light { background: #f0d9b5; } td.dark { background: #b58863; }
+input, button { font: inherit; padding: 8px; margin: 4px; }
+</style>
+</head>
+<body>
+<h1>Chess</h1>
+<p>{{ turn }} to move | Result: {{ result }}</p>
+<table>
+{% for row in rows %}
+{% set r = loop.index0 %}
+<tr><th>{{ 8-r }}</th>
+{% for piece in row %}
+<td class="{{ 'light' if (r + loop.index0) % 2 == 0 else 'dark' }}">{{ piece }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+<tr><th></th>{% for letter in "abcdefgh" %}<th>{{ letter }}</th>{% endfor %}</tr>
+</table>
+<form method="post">
+<input name="move" placeholder="e2e4" maxlength="5" autocomplete="off">
+<button>Move</button>
+<button name="reset" value="1">Reset</button>
+</form>
+<p>{{ message }}</p>
+<p>Enter moves as start and end squares, e.g. e2e4. For promotion use e7e8q.</p>
+</body></html>
